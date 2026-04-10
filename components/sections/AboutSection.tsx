@@ -13,13 +13,11 @@ export default function AboutSection() {
           </h2>
           <div className="prose prose-lg text-brown-dark max-w-none">
             <p>
-              Hi, I am currently finalizing my master's degree in Software
-              Engineering and ready to jump into my next challenge as a Junior
-              Full Stack Developer. Whether it's building sleek user experiences
-              or diving into the logic behind the scenes, I thrive on crafting
-              meaningful digital products.
+             I’ve officially swapped my Master's cap for a full-time seat at <span className="font-bold">SharetoGo</span>, where I spend my days (and sometimes nights) crafting seamless web and mobile apps. I live at the intersection of <span className="italic">"How does this look?" </span>and <span className="italic">"How does this scale?"</span>.
             </p>
-            <p>Feel free to reach out to me for any sort of collaboration!</p>
+            <p>
+              While I love my current role, I'm hungry for a new challenge where I can push my limits. Think we could do something cool?<span className="font-bold"> Drop me a line.</span>
+            </p>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-6">

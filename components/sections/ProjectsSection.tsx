@@ -16,7 +16,7 @@ export default function ProjectsSection() {
       title: "ShareToGo",
       subtitle: "Freelance",
       description:
-        "Sharetogo is a React Native carpooling app with Firebase backend, featuring ride reservations and cancelations, group chat, reviews, and user profiles. It was developed to provide a seamless experience for employees looking to share rides.",
+        "SharetoGo is a project that transforms employee mobility into a strategic advantage by optimizing journeys through smart carpooling and sustainable commuting. This platform converts every kilometer into accurate and actionable data, allowing companies to manage their environmental impact with total transparency. As a Full-stack Developer at SharetoGo, I have been responsible for developing and maintaining the web and mobile applications, ensuring a seamless user experience and implementing new features to enhance the platform's functionality.",
       image: "/sharetogo.png",
       tags: [
         { text: "NextJS", color: "green" },
@@ -28,17 +28,16 @@ export default function ProjectsSection() {
       url: "http://www.sharetogo.es",
     },
     {
-      title: "SPINE",
-      subtitle: "Masters project",
-      description:
-        "SPINE is platform for indie game developers to share their video games and get live feedback, reviews and statistics about their games. It is a modern company website built with ReactJS, and firebase featuring a strong brand identity and cohesive visual designed with TailwindCSS.",
-      image: "/spine.png",
+      title: "Hubecito",
+      subtitle: "Pedagogical Project",
+      description: "Hubecito is a project I developed as a pedagogical assistant at EPITECH. I designed it after noticing a very common issue as a HUB manager where students and I would have to communicate and organize projects through several platforms. Therefore, to fix this issue, I created this single platform where students could easily access all the information about the HUB, communicate with each other and share and organize their projects. Today Hubecito is still used by both parties and genuinely helps to manage the HUB projects and improve the communication.",
+      image: "/hubecito.png",
       tags: [
-        { text: "ReactJS", color: "blue" },
-        { text: "Express", color: "pink" },
+        { text: "NextJS", color: "blue" },
+        { text: "Supabase", color: "green" },
         { text: "Firebase", color: "yellow" },
       ],
-      url: "http://spineclouds.me",
+      url: "https://hubster-nine.vercel.app/auth",
     },
     {
       title: "ZePortfolioBuilder",
@@ -57,7 +56,7 @@ export default function ProjectsSection() {
       title: "EPITECH Barcelona - Student Life",
       subtitle: "Internship",
       description:
-        "Developed this project after my internship tutor mentioned of a 'need of a fresher design' of a previously made website.Two weeks later I showed him this more appealing website to showcase EPITECH Barcelona to the international students",
+        "Developed this project after my internship tutor mentioned of a 'need of a fresher design' of a previously made website. The international students who were ready to travel to Barcelona to join EPITECH in this beautiful city has no idea how to get started with the arrival process. Therefore, I designed this website to help them with the process and make it easier for them to find all the information they need in one place. I designed and developed the website to ensure a user-friendly interface and seamless navigation to help the future students to enjoy their journey in a less stressful environment.",
       image: "/epitech-barcelona.png",
       tags: [
         { text: "NextJS", color: "green" },
@@ -95,12 +94,12 @@ function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <div className="bg-cream border border-brown-light/20 rounded-xl overflow-hidden shadow-sm dark:shadow-none group">
-      <div className="relative h-48 w-full overflow-hidden">
+      <div className="relative h-64 md:h-80 w-full overflow-hidden">
         <Image
           src={image || "/placeholder.svg"}
           alt={title}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover bg-brown-light/5 transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
         <div className="absolute bottom-4 left-4 right-4">
@@ -122,7 +121,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         </div>
         <a
           href={url}
-          className="inline-flex items-center gap-1 text-green-primary hover:underline"
+          className="inline-flex items-center gap-1 text-green-primary font-bold hover:underline"
         >
           View Project <ExternalLink size={14} />
         </a>

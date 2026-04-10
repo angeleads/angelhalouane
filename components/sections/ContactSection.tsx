@@ -46,7 +46,7 @@ export default function ContactSection() {
               </p>
               <a
                 href="mailto:halouane.angel@epitech.eu"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-green-light text-cream rounded-3xl font-medium hover:bg-green-primary transition-colors"
+                className="inline-flex items-center gap-2 px-8 py-4 text-cream rounded-3xl font-medium bg-green-primary hover:bg-green-dark transition-colors"
               >
                 <Mail size={18} />
                 Email Me
