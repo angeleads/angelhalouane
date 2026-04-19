@@ -14,22 +14,8 @@ export default function ExperienceSection() {
           <div className="timeline-container space-y-12">
             {/* Experience 1 */}
             <TimelineItem
-              title="Pedagogical Assistant & Hub Manager"
-              company="EPITECH"
-              date="February 2024 - Present"
-              items={[
-                "Mentored students throughout their academic and technical projects mainly in C and Python.",
-                "Gave Low-code and coding club classes to students eager to learn.",
-                "Oversaw ongoing projects and encouraged innovation and initiative.",
-                "Organized workshops, tech talks, and hackathons to enhance learning experiences.",
-                "Managed the Hub and school inventory to ensure smooth operations.",
-              ]}
-            />
-
-            {/* Experience 2 */}
-            <TimelineItem
               title="Freelance Web & Mobile Developer"
-              company="ShareToGo"
+              company="SharetoGo"
               date="March 2023 - Present"
               items={[
                 "Designed and developed a React Native app with Firebase backend.",
@@ -37,6 +23,20 @@ export default function ExperienceSection() {
                 "Focused on smooth UX and real-time interactions for a seamless carpooling experience.",
                 "Handled data structuring, authentication, and robust error handling.",
                 "Collaborated closely with a small team to deliver a functional MVP tailored to student needs.",
+              ]}
+            />
+
+            {/* Experience 2 */}
+            <TimelineItem
+              title="Pedagogical Assistant & Hub Manager"
+              company="EPITECH"
+              date="February 2025 - September 2025"
+              items={[
+                "Mentored students throughout their academic and technical projects mainly in C and Python.",
+                "Gave Low-code and coding club classes to students eager to learn.",
+                "Oversaw ongoing projects and encouraged innovation and initiative.",
+                "Organized workshops, tech talks, and hackathons to enhance learning experiences.",
+                "Managed the Hub and school inventory to ensure smooth operations.",
               ]}
             />
 

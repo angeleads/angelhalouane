@@ -165,7 +165,7 @@ export default function SkillsSection() {
                 <li className="flex justify-between items-center">
                   <span>Spanish</span>
                   <span className="text-sm bg-yellow-light text-yellow-primary px-2 py-1 rounded-xl">
-                    B2 Level
+                    C1 Level
                   </span>
                 </li>
               </ul>

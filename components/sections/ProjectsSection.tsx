@@ -13,7 +13,7 @@ interface Project {
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
-      title: "ShareToGo",
+      title: "SharetoGo",
       subtitle: "Freelance",
       description:
         "SharetoGo is a project that transforms employee mobility into a strategic advantage by optimizing journeys through smart carpooling and sustainable commuting. This platform converts every kilometer into accurate and actionable data, allowing companies to manage their environmental impact with total transparency. As a Full-stack Developer at SharetoGo, I have been responsible for developing and maintaining the web and mobile applications, ensuring a seamless user experience and implementing new features to enhance the platform's functionality.",
@@ -40,17 +40,16 @@ export default function ProjectsSection() {
       url: "https://hubster-nine.vercel.app/auth",
     },
     {
-      title: "ZePortfolioBuilder",
-      subtitle: "Side Project",
+      title: "Aquason",
+      subtitle: "Freelance",
       description:
-        "ZePortfolioBuilder is a web-based platform designed to enable users to create personalized portfolio websites using pre-designed templates. The platform will allow users to select a template, customize it with their content, and publish their portfolio online. ",
-      image: "/ZPB.png",
+        "Aquason is a project I developed for a client who needed a refresher website for their company. He wanted a modern and professional website that would showcase the company's services and resources and mainly a way for their own clients to contact him with ease. The website is fully responsive and optimized for SEO to ensure maximum visibility and reach for the client's business.",
+      image: "/aquason.png",
       tags: [
-        { text: "NextJS", color: "green" },
-        { text: "GrapeJS", color: "pink" },
-        { text: "Supabase", color: "yellow" },
+        { text: "NextJS", color: "pink" },
+        { text: "Tailwindcss", color: "blue" },
       ],
-      url: "http://ze-portfolio-builder.vercel.app",
+      url: "https://aquason-website.vercel.app/",
     },
     {
       title: "EPITECH Barcelona - Student Life",

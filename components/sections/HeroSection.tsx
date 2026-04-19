@@ -67,8 +67,7 @@ export default function HeroSection() {
             Angel Halouane
           </h1>
           <p className="text-lg text-brown-medium mb-8 max-w-md">
-            Software Engineering student passionate about crafting meaningful
-            digital products, ready to make an impact.
+            Recent graduate from EPITECH and passionate Full-stack Developer at <a href="https://sharetogo.es" className="font-bold text-green-primary underline">SharetoGo</a>.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
