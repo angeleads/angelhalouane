@@ -16,7 +16,7 @@ export default function ExperienceSection() {
             <TimelineItem
               title="Freelance Web & Mobile Developer"
               company="SharetoGo"
-              date="March 2023 - Present"
+              date="March 2023 - July 2026"
               items={[
                 "Designed and developed a React Native app with Firebase backend.",
                 "Implemented key features: ride reservations, group chat per ride, reviews, user profiles, and ride management.",

@@ -67,7 +67,7 @@ export default function HeroSection() {
             Angel Halouane
           </h1>
           <p className="text-lg text-brown-medium mb-8 max-w-md">
-            Recent graduate from EPITECH and passionate Full-stack Developer at <a href="https://sharetogo.es" className="font-bold text-green-primary underline">SharetoGo</a>.
+            Recent graduate from EPITECH and Full-stack Developer who spent the last few years building <a href="https://sharetogo.es" className="font-bold text-green-primary underline">SharetoGo</a><a> and currently looking for the next adventure.</a>.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
