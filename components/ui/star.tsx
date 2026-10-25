@@ -26,8 +26,8 @@ export function Star({ size = "sm", color = "green", top, left, right, bottom, d
   }, [delay])
 
   const sizeClasses = {
-    sm: "w-2 h-2",
-    md: "w-3 h-3",
+    sm: "w-2.5 h-2.5",
+    md: "w-3.5 h-3.5",
     lg: "w-4 h-4",
   }
 
@@ -38,24 +38,19 @@ export function Star({ size = "sm", color = "green", top, left, right, bottom, d
     blue: "text-blue-primary",
   }
 
-  const positionStyle = {
-    top,
-    left,
-    right,
-    bottom,
-  }
-
   return (
     <div
+      aria-hidden="true"
       className={cn(
-        "absolute z-10 transition-all duration-1000",
+        "pointer-events-none absolute z-10 transition-all duration-1000 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
         isVisible ? "opacity-100 scale-100" : "opacity-0 scale-0",
         className,
       )}
-      style={positionStyle}
+      style={{ top, left, right, bottom }}
     >
       <svg
-        className={cn("animate-pulse", sizeClasses[size], colorClasses[color])}
+        className={cn("animate-twinkle", sizeClasses[size], colorClasses[color])}
+        style={{ animationDelay: `${delay}ms` }}
         viewBox="0 0 24 24"
         fill="currentColor"
         xmlns="http://www.w3.org/2000/svg"

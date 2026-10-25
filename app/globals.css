@@ -5,41 +5,79 @@
 @layer base {
   :root {
     --cream: 40, 38%, 95%;
-    --green-primary: 100, 40%, 52%;
-    --green-light: 100, 40%, 80%;
-    --brown-dark: 30, 25%, 25%;
+    --cream-card: 40, 42%, 97%;
+    --green-primary: 100, 40%, 48%;
+    --green-dark: 100, 42%, 38%;
+    --green-light: 100, 40%, 82%;
+    --brown-dark: 30, 25%, 22%;
     --brown-medium: 30, 15%, 40%;
     --brown-light: 30, 15%, 80%;
-    --pink-primary: 330, 80%, 60%;
-    --pink-light: 330, 80%, 80%;
-    --yellow-primary: 40, 90%, 60%;
-    --yellow-light: 40, 90%, 80%;
-    --blue-primary: 210, 80%, 60%;
-    --blue-light: 210, 80%, 80%;
+    --pink-primary: 330, 75%, 58%;
+    --pink-light: 330, 78%, 84%;
+    --yellow-primary: 40, 88%, 52%;
+    --yellow-light: 40, 90%, 82%;
+    --blue-primary: 210, 78%, 56%;
+    --blue-light: 210, 80%, 84%;
+
+    --spring-easing: linear(
+      0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%, 1.527 7.7%,
+      1.565 8.2%, 1.585 8.8%, 1.581 9.3%, 1.559 9.8%, 1.458 10.9%, 0.937 14.3%,
+      0.784 15.5%, 0.693 16.6%, 0.67 17.1%, 0.657 17.7%, 0.671 18.7%, 0.729 19.8%,
+      1.042 23.3%, 1.13 24.5%, 1.182 25.6%, 1.201 26.7%, 1.192 27.7%, 1.156 28.8%,
+      0.977 32.2%, 0.925 33.4%, 0.894 34.5%, 0.882 35.6%, 0.887 36.6%, 0.907 37.7%,
+      1.045 42.4%, 1.069 44.5%, 1.059 46.3%, 0.979 50.9%, 0.96 53.4%, 0.966 55.3%,
+      1.013 59.9%, 1.024 62.3%, 0.986 71.2%, 1.008 79.9%, 0.995 88.9%, 1
+    );
   }
 
   .dark {
-    --cream: 30, 15%, 15%;
-    --green-primary: 100, 40%, 45%;
-    --green-light: 100, 30%, 25%;
-    --brown-dark: 40, 38%, 95%;
-    --brown-medium: 40, 30%, 80%;
-    --brown-light: 30, 15%, 30%;
-    --pink-primary: 330, 70%, 55%;
-    --pink-light: 330, 30%, 25%;
-    --yellow-primary: 40, 70%, 55%;
-    --yellow-light: 40, 30%, 25%;
-    --blue-primary: 210, 70%, 55%;
-    --blue-light: 210, 30%, 25%;
+    --cream: 30, 15%, 13%;
+    --cream-card: 30, 15%, 16%;
+    --green-primary: 100, 42%, 52%;
+    --green-dark: 100, 42%, 42%;
+    --green-light: 100, 28%, 24%;
+    --brown-dark: 40, 38%, 94%;
+    --brown-medium: 40, 22%, 76%;
+    --brown-light: 30, 14%, 28%;
+    --pink-primary: 330, 70%, 62%;
+    --pink-light: 330, 30%, 24%;
+    --yellow-primary: 40, 75%, 60%;
+    --yellow-light: 40, 30%, 24%;
+    --blue-primary: 210, 75%, 62%;
+    --blue-light: 210, 30%, 24%;
   }
 }
 
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
 body {
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+::selection {
+  background-color: hsla(var(--green-primary), 0.2);
+  color: hsl(var(--brown-dark));
 }
 
 .bg-cream {
   background-color: hsl(var(--cream));
+}
+
+.bg-cream-card {
+  background-color: hsl(var(--cream-card));
 }
 
 .text-cream {
@@ -48,6 +86,10 @@ body {
 
 .bg-green-primary {
   background-color: hsl(var(--green-primary));
+}
+
+.bg-green-dark {
+  background-color: hsl(var(--green-dark));
 }
 
 .text-green-primary {
@@ -114,30 +156,20 @@ body {
   background-color: hsl(var(--blue-light));
 }
 
-.prose {
-  max-width: 65ch;
-  color: hsl(var(--brown-medium));
-}
-
-.prose p {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-}
-
-/* Dark mode adjustments */
+/* Dark mode opacity helpers */
 .dark .bg-brown-light\/10 {
-  background-color: hsla(var(--brown-light), 0.2);
+  background-color: hsla(var(--brown-light), 0.16);
 }
 
 .dark .border-brown-light\/20 {
-  border-color: hsla(var(--brown-light), 0.3);
+  border-color: hsla(var(--brown-light), 0.35);
 }
 
 .dark .bg-green-light\/30 {
-  background-color: hsla(var(--green-light), 0.5);
+  background-color: hsla(var(--green-light), 0.45);
 }
 
-/* Timeline styles */
+/* Clean timeline */
 .timeline-container {
   position: relative;
   padding-left: 2rem;
@@ -146,11 +178,16 @@ body {
 .timeline-container::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 8px;
+  bottom: 8px;
   left: 0;
   width: 2px;
-  background-color: hsl(var(--brown-light));
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--green-primary)),
+    hsl(var(--brown-light)) 85%,
+    transparent
+  );
 }
 
 .timeline-dot {
@@ -161,42 +198,168 @@ body {
   border-radius: 50%;
   background-color: hsl(var(--green-primary));
   border: 3px solid hsl(var(--cream));
+  box-shadow: 0 0 0 0px hsla(var(--green-primary), 0.3);
   z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
 }
 
-.dark .timeline-dot {
-  border-color: hsl(var(--cream));
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 6px hsla(var(--green-primary), 0.22);
 }
 
-/* Floating animation */
+/* Gentle floating animation for stickers */
 @keyframes float {
-  0% {
+  0%, 100% {
     transform: translateY(0px) rotate(var(--rotation, 0deg));
   }
   50% {
-    transform: translateY(-10px) rotate(var(--rotation, 0deg));
-  }
-  100% {
-    transform: translateY(0px) rotate(var(--rotation, 0deg));
+    transform: translateY(-9px) rotate(var(--rotation, 0deg));
   }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
   --rotation: var(--rotate, 0deg);
+  transform: rotate(var(--rotation, 0deg));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float 5s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
 }
 
-/* Skill card hover effect */
-.skill-card {
-  transition: all 0.3s ease;
+/* Slow orbital spin for decorative portrait ring */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.skill-card:hover {
+.animate-spin-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin-slow 26s linear infinite;
+  }
+}
+
+/* Twinkle animation for stars */
+@keyframes twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+.animate-twinkle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: twinkle 3.8s ease-in-out infinite;
+  }
+}
+
+/* Springy interactive pop */
+.spring-pop {
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  transition-timing-function: var(--spring-easing);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.spring-pop:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Subtle card hover lift */
+.clean-card {
+  background-color: hsl(var(--cream-card));
+  border: 1px solid hsla(var(--brown-light), 0.3);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.clean-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: hsla(var(--green-primary), 0.45);
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.08),
+    0 6px 16px -6px hsla(var(--green-primary), 0.1);
 }
 
-.dark .skill-card:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+.dark .clean-card:hover {
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.4),
+    0 6px 16px -6px hsla(var(--green-primary), 0.15);
 }
+
+/* Sleeping Tabby Cat animations */
+@keyframes cat-breathe {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(1.045) scaleX(1.015);
+  }
+}
+
+@keyframes tail-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.75);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -14px) scale(1.1);
+  }
+}
+
+.animate-cat-breathe {
+  transform-origin: center bottom;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cat-breathe 3.4s ease-in-out infinite;
+  }
+}
+
+.animate-tail-sway {
+  transform-origin: 94px 52px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tail-sway 4.2s ease-in-out infinite;
+  }
+}
+
+.animate-zzz-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zzz-float 3.2s ease-in-out infinite;
+  }
+}
+
+.animate-zzz-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zzz-float 3.2s ease-in-out 1.05s infinite;
+  }
+}
+
+.animate-zzz-3 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: zzz-float 3.2s ease-in-out 2.1s infinite;
+  }
+}
+

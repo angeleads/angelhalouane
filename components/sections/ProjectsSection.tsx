@@ -1,36 +1,49 @@
+"use client";
+
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import AnimatedSection from "@/components/animated-section";
+
+type TagColor = "green" | "pink" | "blue" | "yellow";
 
 interface Project {
   title: string;
   subtitle: string;
   description: string;
   image: string;
-  tags: { text: string; color: "green" | "pink" | "blue" | "yellow"}[];
+  tags: { text: string; color: TagColor }[];
   url: string;
 }
+
+const TAG_CLASSES: Record<TagColor, string> = {
+  green: "bg-green-light/40 text-green-primary",
+  pink: "bg-pink-light text-pink-primary",
+  blue: "bg-blue-light text-blue-primary",
+  yellow: "bg-yellow-light text-yellow-primary",
+};
 
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
       title: "SharetoGo",
-      subtitle: "Freelance",
+      subtitle: "Freelance · Acquired by Waiis",
       description:
-        "SharetoGo is a project that transforms employee mobility into a strategic advantage by optimizing journeys through smart carpooling and sustainable commuting. This platform converts every kilometer into accurate and actionable data, allowing companies to manage their environmental impact with total transparency. As a Full-stack Developer at SharetoGo, I have been responsible for developing and maintaining the web and mobile applications, ensuring a seamless user experience and implementing new features to enhance the platform's functionality.",
+        "SharetoGo was built to make daily commuting smarter through employee and student carpooling, turning shared trips into measurable environmental impact data for companies. I developed and maintained both the web and mobile apps from the ground up until the platform was acquired by Waiis.",
       image: "/sharetogo.png",
       tags: [
         { text: "NextJS", color: "green" },
         { text: "UX/UI", color: "pink" },
         { text: "Tailwind", color: "blue" },
-        { text: "React native", color: "pink" },
+        { text: "React Native", color: "pink" },
         { text: "Expo", color: "blue" },
       ],
-      url: "http://www.sharetogo.es",
+      url: "https://www.sharetogo.es",
     },
     {
       title: "Hubecito",
       subtitle: "Pedagogical Project",
-      description: "Hubecito is a project I developed as a pedagogical assistant at EPITECH. I designed it after noticing a very common issue as a HUB manager where students and I would have to communicate and organize projects through several platforms. Therefore, to fix this issue, I created this single platform where students could easily access all the information about the HUB, communicate with each other and share and organize their projects. Today Hubecito is still used by both parties and genuinely helps to manage the HUB projects and improve the communication.",
+      description:
+        "While working as a pedagogical assistant at EPITECH, I noticed students and mentors were juggling too many platforms to organize HUB projects. I built Hubecito as a single place to share resources, communicate, and track student projects. It is still used on campus today.",
       image: "/hubecito.png",
       tags: [
         { text: "NextJS", color: "blue" },
@@ -43,11 +56,11 @@ export default function ProjectsSection() {
       title: "Aquason",
       subtitle: "Freelance",
       description:
-        "Aquason is a project I developed for a client who needed a refresher website for their company. He wanted a modern and professional website that would showcase the company's services and resources and mainly a way for their own clients to contact him with ease. The website is fully responsive and optimized for SEO to ensure maximum visibility and reach for the client's business.",
+        "A website refresh for a client who needed a clean, modern site to present their services and make it easy for customers to get in touch. Built to be fast, responsive, and SEO-friendly.",
       image: "/aquason.png",
       tags: [
         { text: "NextJS", color: "pink" },
-        { text: "Tailwindcss", color: "blue" },
+        { text: "TailwindCSS", color: "blue" },
       ],
       url: "https://aquason-website.vercel.app/",
     },
@@ -55,7 +68,7 @@ export default function ProjectsSection() {
       title: "EPITECH Barcelona - Student Life",
       subtitle: "Internship",
       description:
-        "Developed this project after my internship tutor mentioned of a 'need of a fresher design' of a previously made website. The international students who were ready to travel to Barcelona to join EPITECH in this beautiful city has no idea how to get started with the arrival process. Therefore, I designed this website to help them with the process and make it easier for them to find all the information they need in one place. I designed and developed the website to ensure a user-friendly interface and seamless navigation to help the future students to enjoy their journey in a less stressful environment.",
+        "Designed for international students moving to Barcelona to join EPITECH. It brings together everything they need for their arrival and first weeks in the city so they can settle in without the usual stress.",
       image: "/epitech-barcelona.png",
       tags: [
         { text: "NextJS", color: "green" },
@@ -68,15 +81,23 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="py-16 bg-brown-light/10">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-12 flex items-center gap-3">
-          <span className="h-6 w-6 rounded-full bg-green-primary"></span>
-          Projects
-        </h2>
+      <div className="container mx-auto px-4 max-w-5xl">
+        <AnimatedSection>
+          <h2 className="text-3xl font-bold mb-12 flex items-center gap-3">
+            <span className="h-5 w-5 rounded-full bg-green-primary" />
+            Projects
+          </h2>
+        </AnimatedSection>
 
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <ProjectCard key={index} project={project} />
+            <AnimatedSection
+              key={project.title}
+              delay={index * 90}
+              direction={index % 2 === 0 ? "left" : "right"}
+            >
+              <ProjectCard project={project} />
+            </AnimatedSection>
           ))}
         </div>
       </div>
@@ -84,46 +105,53 @@ export default function ProjectsSection() {
   );
 }
 
-interface ProjectCardProps {
-  project: Project;
-}
-
-function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCard({ project }: { project: Project }) {
   const { title, subtitle, description, image, tags, url } = project;
 
   return (
-    <div className="bg-cream border border-brown-light/20 rounded-xl overflow-hidden shadow-sm dark:shadow-none group">
-      <div className="relative h-64 md:h-80 w-full overflow-hidden">
+    <div className="clean-card rounded-2xl overflow-hidden flex flex-col h-full group">
+      <div className="relative h-64 md:h-72 w-full overflow-hidden">
         <Image
           src={image || "/placeholder.svg"}
           alt={title}
           fill
-          className="object-cover bg-brown-light/5 transition-transform duration-300 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover bg-brown-light/5 transition-transform duration-500 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-        <div className="absolute bottom-4 left-4 right-4">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+        <div className="absolute bottom-4 left-5 right-5">
           <h3 className="text-xl font-semibold text-white">{title}</h3>
-          <p className="text-white/80 text-sm">{subtitle}</p>
+          <p className="text-white/85 text-sm">{subtitle}</p>
         </div>
       </div>
-      <div className="p-6">
-        <p className="text-brown-medium mb-4">{description}</p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {tags.map((tag, index) => (
-            <span
-              key={index}
-              className={`px-2 py-1 bg-${tag.color}-light text-${tag.color}-primary text-xs rounded-full`}
-            >
-              {tag.text}
-            </span>
-          ))}
+
+      <div className="p-6 flex-1 flex flex-col justify-between">
+        <p className="text-brown-medium mb-5 leading-relaxed">{description}</p>
+
+        <div>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {tags.map((tag, index) => (
+              <span
+                key={index}
+                className={`px-2.5 py-1 text-xs font-medium rounded-full transition-transform duration-200 hover:-translate-y-0.5 ${TAG_CLASSES[tag.color]}`}
+              >
+                {tag.text}
+              </span>
+            ))}
+          </div>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-green-primary font-semibold group/link hover:underline"
+          >
+            View Project{" "}
+            <ExternalLink
+              size={14}
+              className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+            />
+          </a>
         </div>
-        <a
-          href={url}
-          className="inline-flex items-center gap-1 text-green-primary font-bold hover:underline"
-        >
-          View Project <ExternalLink size={14} />
-        </a>
       </div>
     </div>
   );

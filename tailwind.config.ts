@@ -47,7 +47,9 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         cream: "hsl(var(--cream))",
+        "cream-card": "hsl(var(--cream-card))",
         "green-primary": "hsl(var(--green-primary))",
+        "green-dark": "hsl(var(--green-dark))",
         "green-light": "hsl(var(--green-light))",
         "brown-dark": "hsl(var(--brown-dark))",
         "brown-medium": "hsl(var(--brown-medium))",
@@ -65,16 +67,23 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
       keyframes: {
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+        blink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
         },
       },
       animation: {
-        float: "float 6s ease-in-out infinite",
+        float: "float 5.5s ease-in-out infinite",
+        blink: "blink 1s step-end infinite",
       },
     },
   },
